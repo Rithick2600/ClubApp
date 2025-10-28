@@ -1,0 +1,71 @@
+// ignore_for_file: file_names, prefer_interpolation_to_compose_strings, avoid_print
+import 'dart:convert';
+import 'dart:developer';
+import 'package:http/http.dart' as http;
+import '../Constant/Default.dart';
+import '../Models/ServiceModels/ResPonceModel.dart';
+
+class ServicePost {
+  static Future<Responce> callApi (String url,String token,Map<String,dynamic> body) async{
+    int  resCode = 0;
+       try {
+        log("url: "+Default.url+ url);
+      final response = await http.post(Uri.parse(Default.url+ url),
+          headers: {
+            "content-type": "application/json",
+            "Authorization":"Bearer $token"
+          },
+          body: jsonEncode(body));
+       log("Body req: "+ jsonEncode(body));
+      log("Body message body: "+  response.body.toString()); 
+      log("Status code : "+ response.statusCode.toString()); 
+      resCode = response.statusCode;
+      if (response.statusCode == 200) {
+        // Map data = json.decode(response.body);
+        return Responce.getRes( resCode,response.body);
+      } 
+      else if(response.statusCode >= 400 && response.statusCode <= 410){
+        return Responce.getRes( resCode,response.body);
+      }
+      else {
+       // print("Error: ${json.decode(response.body)}");
+        // throw Exception("Error");
+        return Responce.getRes(resCode,'Error', );
+      }
+    } catch (e) {
+      print("Exception: " + e.toString());
+      //  throw Exception(e.toString());
+      return Responce.getRes( resCode,e.toString(),);
+    }
+  }
+  
+}
+
+class ServicePostNoBody {
+  static Future<Responce> callApi (String url,String token) async{
+    int  resCode = 0;
+       try {
+        log("url: "+Default.url+ url);
+      final response = await http.post(Uri.parse(Default.url+ url),
+          headers: {
+            "content-type": "application/json",
+            "Authorization":"Bearer $token"
+          });
+      log("Body message body: "+  response.body.toString()); 
+      log("Status code : "+ response.statusCode.toString()); 
+      resCode = response.statusCode;
+      if (response.statusCode == 200) {
+        return Responce.getRes( resCode,response.body);
+      } else {
+        print("Error: ${json.decode(response.body)}");
+        return Responce.getRes(resCode,'Error', );
+      }
+    } catch (e) {
+      print("Exception: " + e.toString());
+      return Responce.getRes( resCode,e.toString(),);
+    }
+  }
+  
+}
+
+

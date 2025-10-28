@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "333614522780",
+    "project_id": "innerwheel-84328",
+    "storage_bucket": "innerwheel-84328.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:333614522780:android:34bee8ac81c30a74f42859",
+        "android_client_info": {
+          "package_name": "com.innerwheel.clubapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBv6x_niN7166XNrOe7idBx4ICZm15Lj3s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
